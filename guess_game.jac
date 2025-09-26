@@ -18,10 +18,10 @@ obj GuessTheNumberGame {
     has won: bool = False;
 
     def play {
-        print("🎯 Welcome to the AI-Enhanced Number Guessing Game!");
+        print("Welcome to the AI-Enhanced Number Guessing Game!");
         print("I'm thinking of a number between 1 and 20.");
         print(f"You have {self.attempts} attempts to guess it!");
-        print("Let's see if you can beat my AI hints! 🤖\n");
+        print("Let's see if you can beat my AI hints!\n");
 
         while self.attempts > 0 and not self.won {
             try {
@@ -33,7 +33,7 @@ obj GuessTheNumberGame {
                 }
 
                 if guess == self.correct_number {
-                    print("🎉 Congratulations! You guessed it correctly!");
+                    print("Congratulations! You guessed it correctly!");
                     print(f"The number was {self.correct_number}!");
                     self.won = True;
                     break;
@@ -44,15 +44,15 @@ obj GuessTheNumberGame {
                 if self.attempts > 0 {
                     # Get AI-powered hint
                     hint = give_hint(guess, self.correct_number, self.attempts);
-                    print(f"🤖 AI Hint: {hint}");
+                    print(f"AI Hint: {hint}");
                     
                     # Get encouragement
                     if self.attempts <= 2 {
                         encouragement = encourage_player(5 - self.attempts, 5);
-                        print(f"💪 {encouragement}");
+                        print(f"Encouragement: {encouragement}");
                     }
                 } else {
-                    print(f"😔 Game over! The number was {self.correct_number}.");
+                    print(f"Game over! The number was {self.correct_number}.");
                     print("Better luck next time!");
                 }
 
